@@ -61,7 +61,8 @@ async function changeAlbum(id,change){let p=album.find(x=>x.id===id);if(!p||!can
 function captionAlbumPhoto(id){let p=album.find(x=>x.id===id);if(!p||!canEdit(p))return;$('entryDay').value=photoDay(p);$('entryId').value=id;$('entryText').value=p.caption;$('entryDialog').showModal();startLongEdit($('entryText'));resizeDiaryEntry()}
 function deleteAlbumPhoto(id){if(!canEdit(album.find(x=>x.id===id)))return;askDelete('Slet indlægget fra jeres fælles dagbog?',()=>changeAlbum(id,{deleted:true,image:''}))}
 async function syncAlbum(){}
-loadAlbum().catch(()=>{photoMessage='Fotolagring er ikke tilgængelig';drawAlbum()});setInterval(syncAlbum,15000);window.addEventListener('online',syncAlbum);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncAlbum()});
+const oldRender=render;render=function(){if(smoothDrag)return;oldRender();if(page==='notes'){$('view').insertAdjacentHTML('afterbegin',albumMarkup());const heading=$('view').querySelector(':scope > h2');if(heading)heading.remove();drawAlbum()}};
+loadAlbum().catch(()=>{photoMessage='Fotolagring er ikke tilgængelig';drawAlbum()});
 
 function inlineAlbumEdit(btn){
  const id=btn.dataset.photoId,p=album.find(x=>x.id===id);if(!canEdit(p))return;
