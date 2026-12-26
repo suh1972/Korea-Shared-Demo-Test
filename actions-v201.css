@@ -1,0 +1,111 @@
+/* V201 — one action grid in both states. Reserve identical slots, never size a row
+   from the text or the SVG. Scoped to editors; no palette/card design changes. */
+:root{--edit-slot201:56px;--end-slot201:32px;--calendar-slot201:32px;--action-gap201:2px;--action-height201:34px}
+
+/* Hidden controls must not take up a grid cell. Old styles set display:flex!important. */
+html body #menuPanel178 #view [hidden],
+html body #menuPanel178 #view button[hidden],
+html body dialog[open] [hidden]{display:none!important}
+
+/* Set normal/edit rows to the same full width, with a fixed right-hand three-slot grid. */
+html body #menuPanel178 #view :is(.sort-actions,.booking-side-actions,.action-row201,.delete-line):not(:empty){
+ display:grid!important;grid-template-columns:minmax(0,1fr) var(--calendar-slot201) var(--edit-slot201) var(--end-slot201)!important;
+ grid-template-rows:var(--action-height201)!important;gap:0 var(--action-gap201)!important;align-items:center!important;align-self:end!important;
+ justify-content:stretch!important;justify-self:stretch!important;box-sizing:border-box!important;
+ width:100%!important;min-width:0!important;max-width:none!important;height:var(--action-height201)!important;min-height:var(--action-height201)!important;
+ padding:0!important;margin:0!important;position:static!important;transform:none!important;
+}
+html body #menuPanel178 #view :is(.sort-actions,.booking-side-actions,.action-row201,.delete-line)>.edit-button-pair{
+ display:contents!important;
+}
+html body #menuPanel178 #view :is(.sort-actions,.booking-side-actions,.action-row201,.delete-line) :is(button.pencil-icon,button.delete-icon,button.cancel-edit):not([hidden]){
+ display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
+ grid-row:1!important;justify-self:stretch!important;align-self:center!important;vertical-align:middle!important;
+ position:static!important;inset:auto!important;transform:none!important;
+ width:100%!important;min-width:0!important;max-width:none!important;height:var(--action-height201)!important;min-height:var(--action-height201)!important;max-height:var(--action-height201)!important;
+ padding:0!important;margin:0!important;flex:none!important;line-height:1!important;
+ background:transparent!important;box-shadow:none!important;border:0!important;
+}
+html body #menuPanel178 #view :is(.sort-actions,.booking-side-actions,.action-row201,.delete-line) :is(.misc-calendar194,.album-calendar){grid-column:2!important;}
+html body #menuPanel178 #view :is(.sort-actions,.booking-side-actions,.action-row201,.delete-line) button.pencil-icon:not(.misc-calendar194,.album-calendar,.cancel-edit,.delete-icon){grid-column:3!important;}
+html body #menuPanel178 #view :is(.sort-actions,.booking-side-actions,.action-row201,.delete-line) :is(.delete-icon,.cancel-edit){grid-column:4!important;color:#a47773!important;}
+html body #menuPanel178 #view :is(.sort-actions,.booking-side-actions,.action-row201,.delete-line) :is(.is-editing,[aria-label="Gem ændring"],[aria-label="Gem"],[aria-label="Gem nyt punkt"]){
+ font-family:inherit!important;font-size:14px!important;font-weight:400!important;line-height:1!important;color:#304536!important;white-space:nowrap!important
+}
+html body #menuPanel178 #view :is(.sort-actions,.booking-side-actions,.action-row201,.delete-line) button svg{margin:0!important;position:static!important;transform:none!important;width:17px!important;height:17px!important;flex:none!important}
+html body #menuPanel178 #view :is(.sort-actions,.booking-side-actions,.action-row201,.delete-line) :is(.misc-calendar194,.album-calendar) svg{width:19px!important;height:19px!important}
+html body #menuPanel178 #view .sight-sort-row>.sort-actions>.sight-footer{grid-column:1/3!important;grid-row:1!important;align-self:center!important;margin:0!important;min-width:0!important}
+
+/* Notes, route, diary, and attraction cards. Keep the action row adjacent to the bottom rule. */
+html body #menuPanel178 #view :is(.note-sort-row,.sight-sort-row,.album-sort-row,.route-info,.flat-plan-day){
+ grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;row-gap:0!important;padding-bottom:2px!important;min-height:0!important
+}
+html body #menuPanel178 #view :is(.route-info,.flat-plan-day)>.action-row201{grid-column:1/-1!important;grid-row:2!important}
+html body #menuPanel178 #view .route-info>.plan-auto-field{grid-row:1!important;grid-column:1/-1!important;min-width:0!important}
+html body #menuPanel178 #view .note-sort-row>.note-sort-card{margin-bottom:0!important;padding-bottom:0!important;min-height:0!important;justify-content:flex-start!important;}
+html body #menuPanel178 #view .note-sort-row .misc-note-links:empty{display:none!important}
+html body #menuPanel178 #view .booking-card{padding-bottom:2px!important;row-gap:0!important}
+html body #menuPanel178 #view .booking-card>.booking-side-actions{grid-column:1/-1!important}
+html body #menuPanel178 #view article:has(>.delete-line){padding-bottom:2px!important}
+
+/* Checklists. Identical reserved columns, including normal, edit and add states. */
+html body #menuPanel178 #view .personal-items .personal-item.compact-item:has(>label.trip-check-label):has(>.pencil-icon):has(>.delete-icon){
+ grid-template-columns:minmax(0,1fr) var(--edit-slot201) var(--end-slot201)!important;gap:0 var(--action-gap201)!important;grid-template-rows:auto!important;min-height:var(--action-height201)!important;
+}
+html body #menuPanel178 #view .personal-items .personal-item.editing{display:block!important;min-height:var(--action-height201)!important}
+html body #menuPanel178 #view .personal-items .personal-item .inline-list-edit,
+html body #menuPanel178 #view .personal-list .list-add-form:not([hidden]){
+ grid-template-columns:15px minmax(0,1fr) var(--edit-slot201) var(--end-slot201)!important;gap:0 var(--action-gap201)!important;
+ width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;
+}
+html body #menuPanel178 #view .personal-list .list-add-actions{display:contents!important}
+html body #menuPanel178 #view .personal-list :is(.personal-item,.inline-list-edit,.list-add-actions)>button:not([hidden]){
+ display:flex!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;
+ position:static!important;transform:none!important;justify-self:stretch!important;align-self:start!important;
+ margin:0!important;padding:0!important;min-width:0!important;width:100%!important;max-width:none!important;
+ height:var(--action-height201)!important;min-height:var(--action-height201)!important;max-height:var(--action-height201)!important;
+}
+html body #menuPanel178 #view .personal-list :is(.personal-item,.inline-list-edit,.list-add-actions)>button:is(.cancel-edit,.delete-icon){color:#a47773!important}
+html body #menuPanel178 #view .personal-list :is(.inline-list-edit,.list-add-actions)>button[type=submit]{font-size:14px!important;color:#304536!important;font-weight:400!important;white-space:nowrap!important}
+html body #menuPanel178 #view .personal-items .personal-item>label.trip-check-label{padding-top:5px!important}
+html body #menuPanel178 #view .personal-items .personal-item .inline-list-edit>textarea{margin-top:5px!important}
+html body #menuPanel178 #view .personal-items .personal-item .inline-list-edit>.trip-check{margin-top:9.5px!important}
+
+/* Compact + Tilføj without moving the approved left alignment. */
+html body #menuPanel178 #view :is(.booking-group-footer,.section-add-row,.misc-add-row,.list-add){margin-bottom:0!important;padding-bottom:0!important}
+html body #menuPanel178 #view :is(.booking-group-content,.budget-fixed181){padding-bottom:2px!important}
+html body #menuPanel178 #view :is(button.section-add,button.list-add-trigger){margin-bottom:0!important;padding-bottom:0!important;min-height:30px!important}
+html body #menuPanel178 #view .budget-overview-panel{padding-bottom:2px!important}
+html body #menuPanel178 #view .budget-meter{margin-top:3px!important;margin-bottom:0!important}
+html body #menuPanel178 #view .budget-expense-row .budget-expense-actions{height:20px!important;min-height:20px!important;margin:0!important;padding:0!important;gap:2px!important}
+
+/* Modal editor footers: eliminate accumulated CSS padding/height and match action slots. */
+html body dialog#budgetLimitDialog[open],html body dialog#budgetExpenseDialog[open],
+html body dialog#bookingDialog[open],html body dialog#entryDialog[open],html body dialog#sightEditDialog[open],
+html body dialog#albumMoveDialog[open],html body dialog.delete-confirm-dialog[open]{
+ padding-bottom:4px!important;
+}
+html body dialog:is(#budgetLimitDialog,#budgetExpenseDialog,#bookingDialog,#sightEditDialog,#albumMoveDialog)[open]>form{
+ margin-bottom:0!important;padding-bottom:0!important;min-height:0!important;height:auto!important
+}
+html body dialog:is(#budgetLimitDialog,#budgetExpenseDialog,#bookingDialog,#entryDialog,#sightEditDialog,#albumMoveDialog)[open] :is(.row,.booking-dialog-actions,.budget-edit-footer,.entry-actions,.album-move-actions){
+ display:grid!important;grid-template-columns:minmax(0,1fr) var(--edit-slot201) var(--end-slot201)!important;grid-template-rows:var(--action-height201)!important;
+ align-items:center!important;justify-content:stretch!important;gap:0 var(--action-gap201)!important;min-height:0!important;height:var(--action-height201)!important;max-height:none!important;
+ padding:0!important;margin:4px 0 0!important;box-sizing:border-box!important;width:100%!important;
+}
+html body dialog:is(#budgetLimitDialog,#budgetExpenseDialog,#bookingDialog,#entryDialog,#sightEditDialog,#albumMoveDialog)[open] :is(.row,.booking-dialog-actions,.budget-edit-footer,.entry-actions,.album-move-actions)>button{
+ grid-row:1!important;grid-column:3!important;order:0!important;align-self:center!important;justify-self:stretch!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;max-width:none!important;
+ height:var(--action-height201)!important;min-height:var(--action-height201)!important;max-height:var(--action-height201)!important;
+ flex:none!important;margin:0!important;padding:0!important;box-sizing:border-box!important;line-height:1!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;color:#a47773!important;
+}
+html body dialog:is(#budgetLimitDialog,#budgetExpenseDialog,#bookingDialog,#entryDialog,#sightEditDialog,#albumMoveDialog)[open] :is(.row,.booking-dialog-actions,.budget-edit-footer,.entry-actions,.album-move-actions)>button:is(.auto-finish,[type=submit],.entry-save){
+ grid-column:2!important;color:#304536!important;font-family:inherit!important;font-weight:400!important;font-size:14px!important;white-space:nowrap!important;
+}
+html body dialog#budgetExpenseDialog[open] .budget-edit-footer>#budgetConversion{grid-column:1!important;grid-row:1!important;margin:0!important;min-width:0!important}
+html body dialog.delete-confirm-dialog[open] .delete-confirm-actions{min-height:0!important;gap:8px!important;margin:4px 0 0!important;padding:0!important}
+html body dialog.delete-confirm-dialog[open] .delete-confirm-actions button{height:34px!important;min-height:34px!important;margin:0!important;padding:0 4px!important}
+/* Keep a keyboard focus cue for the new action controls. */
+html body #menuPanel178 #view :is(.sort-actions,.booking-side-actions,.action-row201,.delete-line) button:focus-visible,
+html body dialog[open] button.auto-finish:focus-visible{outline:2px solid #536456!important;outline-offset:-2px!important}
